@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "csfs_verify_ok": true,
+    "relation_extraction_ok": true,
+    "expected": "PASS"
+  },
+  "mutate_s_plus_1": {
+    "s_original_hex": "8de1ebf0cd6a68edf3d1e10f5f6b3e60c6a3c5cc9404ddf352863a6e2568d638",
+    "s_mutated_hex": "8de1ebf0cd6a68edf3d1e10f5f6b3e60c6a3c5cc9404ddf352863a6e2568d639",
+    "relation_extraction_ok": false,
+    "expected": "FAIL"
+  },
+  "mutate_R_flip_first_byte": {
+    "R_original_hex": "0295326d5e71c09f5721ce22bd4a38d21f74ba6e43ca2bc6d6e81d6821212d7f0b",
+    "R_mutated_hex": "0395326d5e71c09f5721ce22bd4a38d21f74ba6e43ca2bc6d6e81d6821212d7f0b",
+    "relation_extraction_ok": false,
+    "expected": "FAIL"
+  },
+  "mutate_message_swap_cat_order": {
+    "message_original_hex": "aa912ae72b050b08d9e18bf267660f3cc9a1087ef2ec24c35ecb9e6da9f68659",
+    "message_mutated_hex": "bef1ce13a1f8097f0154f938b414a0cd80e09efead708ad9401ceda55ad38da4",
+    "csfs_verify_ok_with_old_sig": false,
+    "relation_extraction_ok": false,
+    "expected": "FAIL"
+  },
+  "checks": {
+    "B1_baseline_passes": true,
+    "B2_mutate_s_fails": true,
+    "B3_mutate_R_fails": true,
+    "B4_mutate_message_fails": true,
+    "B5_structural_binding_supported": true
+  }
+}

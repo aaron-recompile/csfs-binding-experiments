@@ -1,0 +1,2 @@
+Checkpoint B mutation matrix artifact.
+Interpret terminal output first, then use this as secondary evidence.
