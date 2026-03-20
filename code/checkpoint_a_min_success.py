@@ -52,6 +52,9 @@ def point_from_scalar(sk_int: int) -> bytes:
 
 
 def xonly_from_compressed(pubkey33: bytes) -> bytes:
+    # Harness simplification:
+    # we keep x-only extraction minimal for experiment readability.
+    # This is not a full BIP340 pubkey-normalization model.
     return pubkey33[1:33]
 
 

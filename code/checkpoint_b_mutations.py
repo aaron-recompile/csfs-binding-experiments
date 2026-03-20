@@ -35,6 +35,8 @@ def _flip_first_byte(hex_str: str) -> str:
 
 
 def _xonly_to_compressed(xonly_hex: str) -> bytes:
+    # Harness simplification: forces even-Y compressed form.
+    # This is sufficient for this controlled setup but not a full BIP340 round-trip model.
     return b"\x02" + bytes.fromhex(xonly_hex)
 
 

@@ -1,71 +1,70 @@
-# Checkpoint A/B/C Conclusion (One-page Memo)
+# Checkpoint A/B/C - Observations
 
 ## Research question
 
-Can Script execution (especially CAT + CSFS style constructions) exhibit adaptor-like
-`reveal -> extract` behavior, and if yes, what kind of binding is it?
-
-## Method snapshot
-
-- **Checkpoint A (success path):** build one concrete structured construction and verify
-  `reveal s -> extract r -> check r*G == R`.
-- **Checkpoint B (mutation sensitivity):** mutate `s`, `R`, and message construction.
-- **Checkpoint C (boundary mapping):** test message-source dependence, layout dependence,
-  and alternative satisfying assignments.
+These experiments explore whether CSFS-based script constructions can exhibit
+adaptor-like `reveal -> extract` behavior, and under what conditions that behavior holds.
 
 ---
 
-## A. What was demonstrated
+## A. Success path
 
-- Baseline path passes:
-  - CSFS-like explicit-message signature verification succeeds.
-  - Extraction relation succeeds (`R_recovered == R`).
-- Interpretation:
-  - The construction exhibits adaptor-like reveal/extract behavior on the success path.
+- A structured construction is built where:
+  - signature verification succeeds under an explicit message
+  - extraction relation holds (`r = s - e`, `r*G == R`)
 
-## B. Why this is not accidental
+Observation:
 
-- Mutation results:
+- The construction exhibits adaptor-like reveal/extract behavior on the success path.
+
+---
+
+## B. Mutation sensitivity
+
+- Mutating key components leads to failure:
   - mutate `s` -> failure
   - mutate `R` -> failure
-  - mutate message construction (CAT order) -> failure
-- Interpretation:
-  - Binding is structure-sensitive.
-  - The observed effect depends on execution constraints, not arbitrary data coincidence.
+  - mutate message construction -> failure
 
-## C. Boundary conditions (critical)
+Observation:
 
-- Message-source boundary:
-  - old signature fails on new message; new signature passes on new message.
-- Layout boundary:
-  - expected stack/layout works; swapped layout fails.
-- Alternative-assignment boundary:
-  - multiple satisfying tuples may exist if commitment target is not uniquely fixed.
-
-Interpretation:
-
-- Binding is conditional and execution-dependent.
-- Guarantee strength depends on:
-  1) message source discipline,
-  2) layout discipline,
-  3) unique commitment structure.
+- The behavior is structure-sensitive.
+- Validity depends on consistent message construction and data relationships.
 
 ---
 
-## Consolidated conclusion
+## C. Boundary conditions
 
-Bitcoin Script can approximate adaptor-signature-like reveal/extract behavior via
-execution structure, but the resulting binding is execution-constructed and conditional,
-not cryptographically intrinsic in the same sense as a full adaptor-signature protocol.
+- Message-source:
+  - signatures are tied to the message used in verification
+- Layout (modeled):
+  - expected stack/layout succeeds
+  - reordered layout fails under the modeled expectation
+- Alternative assignments:
+  - multiple satisfying tuples may exist without a uniquely fixed commitment target
 
-## What this does NOT claim
+Observation:
 
-- Not full adaptor-signature equivalence.
-- Not full mempool/consensus-level interpreter proof in this stage.
-- Not a complete economic/security quantification for multi-solution cases.
+- Validity depends on:
+  1) message-source control
+  2) layout discipline (modeled)
+  3) unique commitment structure
 
-## Suggested citation sentence
+---
 
-"Our A/B/C staged tests show that adaptor-like reveal/extract behavior can be constructed
-in Script, while binding strength remains conditional on message-source control, stack/layout
-semantics, and unique commitment design."
+## Conclusion
+
+Adaptor-like reveal/extract behavior can be constructed in CSFS-based script designs.
+
+However, the resulting binding is conditional on execution structure
+(message construction, layout discipline, and commitment design),
+rather than being cryptographically intrinsic.
+
+---
+
+## Scope notes
+
+- This is an execution-level harness, not a full script interpreter.
+- Layout dependence is modeled, not enforced by a VM.
+- This does not claim full adaptor-signature equivalence.
+- The adaptor-style scalar relation and Schnorr signature are modeled in separate paths in this version.

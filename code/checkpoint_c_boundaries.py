@@ -27,6 +27,8 @@ from checkpoint_a_min_success import (  # noqa: E402
 
 
 def _xonly_to_compressed(xonly_hex: str) -> bytes:
+    # Harness simplification: forces even-Y compressed form.
+    # This is sufficient for this controlled setup but not a full BIP340 round-trip model.
     return b"\x02" + bytes.fromhex(xonly_hex)
 
 
@@ -80,7 +82,7 @@ def run_checkpoint_c() -> Dict[str, Any]:
     new_sig_for_tx_msg = _build_signature_for_message(csfs_sk_scalar_hex, tx_like_msg)
     new_sig_on_tx_msg_ok = _verify_csfs_like(new_sig_for_tx_msg, tx_like_msg, pub_x)
 
-    # Boundary 2: witness/layout order dependence (simulated parser expectation).
+    # Boundary 2: witness/layout order dependence (modeled expectation, not VM execution).
     expected_layout = ["signature", "message32", "pubkey_xonly", "s", "R"]
     swapped_layout = ["message32", "signature", "pubkey_xonly", "s", "R"]
     layout_ok = expected_layout == ["signature", "message32", "pubkey_xonly", "s", "R"]
@@ -108,6 +110,7 @@ def run_checkpoint_c() -> Dict[str, Any]:
             ),
         },
         "boundary_2_layout_dependence": {
+            "boundary_type": "modeled_structural_expectation",
             "expected_layout": expected_layout,
             "swapped_layout": swapped_layout,
             "expected_layout_ok": layout_ok,
